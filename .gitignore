@@ -1,0 +1,26 @@
+# Keil
+Objects/
+Listings/
+
+*.axf
+*.hex
+*.bin
+*.o
+*.d
+*.crf
+*.map
+*.lst
+
+# MDK
+*.uvgui.*
+*.bak
+
+# VSCode
+.vscode/
+
+# STM32CubeMX
+*.launch
+
+# Windows
+Thumbs.db
+Desktop.ini
