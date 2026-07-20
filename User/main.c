@@ -49,6 +49,15 @@ PID_t SpeedPID = {
 	.OutMin = -20
 };
 
+PID_t TurnPID = {
+	.Kp = 4,
+	.Ki = 3,
+	.Kd = 0,
+	
+	.OutMax = 50,
+	.OutMin = -50
+};
+
 int main(void)
 {
 	/*模块初始化*/
@@ -74,6 +83,7 @@ int main(void)
 			{
 				PID_Init(&AnglePID);
 				PID_Init(&SpeedPID);
+				PID_Init(&TurnPID);
 				RunFlag = 1;
 			}
 			else
@@ -97,6 +107,15 @@ int main(void)
 		OLED_Printf(50,32,OLED_6X8,"%+05.1f",SpeedPID.Target);
 		OLED_Printf(50,40,OLED_6X8,"%+05.1f",AveSpeed);
 		OLED_Printf(50,48,OLED_6X8,"%+05.1f",SpeedPID.Out);
+		
+		OLED_Printf(88,0,OLED_6X8,"Turn");
+		OLED_Printf(88,8,OLED_6X8,"%05.2f",TurnPID.Kp);
+		OLED_Printf(88,16,OLED_6X8,"%05.2f",TurnPID.Ki);
+		OLED_Printf(88,24,OLED_6X8,"%05.2f",TurnPID.Kd);
+		OLED_Printf(88,32,OLED_6X8,"%+05.1f",TurnPID.Target);
+		OLED_Printf(88,40,OLED_6X8,"%+05.1f",DifSpeed);
+		OLED_Printf(88,48,OLED_6X8,"%+05.1f",TurnPID.Out);
+		
 		OLED_Update();
 		
 		//小程序显示
@@ -136,6 +155,18 @@ int main(void)
 				{
 					SpeedPID.Kd = atof(Value);
 				}
+				else if(strcmp(Name ,"TurnKp") == 0)
+				{
+					TurnPID.Kp = atof(Value);
+				}
+				else if(strcmp(Name ,"TurnKi") == 0)
+				{
+					TurnPID.Ki = atof(Value);
+				}
+				else if(strcmp(Name ,"TurnKd") == 0)
+				{
+					TurnPID.Kd = atof(Value);
+				}
 			}
 			else if (strcmp(Tag, "joystick") == 0)
 			{
@@ -145,13 +176,13 @@ int main(void)
 				int8_t RV = atoi(strtok(NULL, ","));
 				
 				SpeedPID.Target = LV / 25.0;
-				DifPWM = RH / 2;
+				TurnPID.Target = RH / 25.0;
 			}
 			
 			BlueSerial_RxFlag = 0;
 		}
 		
-		BlueSerial_Printf("[plot,%f,%f]",SpeedPID.Target,AveSpeed);
+		BlueSerial_Printf("[plot,%f,%f]",TurnPID.Target,DifSpeed);
 	}
 }
 
@@ -230,6 +261,11 @@ void TIM1_UP_IRQHandler(void)
 				SpeedPID.Actual = AveSpeed;
 				PID_Update(&SpeedPID);
 				AnglePID.Target = SpeedPID.Out;
+				
+				/*角度环控制*/
+				TurnPID.Actual = DifSpeed;
+				PID_Update(&TurnPID);
+				DifPWM = TurnPID.Out;
 			}
 		}
 		
