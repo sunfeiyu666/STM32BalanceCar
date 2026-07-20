@@ -32,12 +32,15 @@ float AngleGyro;
 float Angle;
 
 PID_t AnglePID = {
-	.Kp = 3.5,
+	.Kp = 4.5,
 	.Ki = 0.1,
-	.Kd = 3,
+	.Kd = 5,
 	
 	.OutMax = 100,
-	.OutMin = -100
+	.OutMin = -100,
+	
+	.ErrorIntMax = 600,
+	.ErrorIntMin = -600
 };
 
 PID_t SpeedPID = {
@@ -46,7 +49,10 @@ PID_t SpeedPID = {
 	.Kd = 0,
 	
 	.OutMax = 20,
-	.OutMin = -20
+	.OutMin = -20,
+	
+	.ErrorIntMax = 150,
+	.ErrorIntMin = -150
 };
 
 PID_t TurnPID = {
@@ -55,7 +61,10 @@ PID_t TurnPID = {
 	.Kd = 0,
 	
 	.OutMax = 50,
-	.OutMin = -50
+	.OutMin = -50,
+	
+	.ErrorIntMax = 20,
+	.ErrorIntMin = -20
 };
 
 int main(void)

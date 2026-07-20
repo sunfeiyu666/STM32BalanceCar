@@ -19,6 +19,9 @@ void PID_Update(PID_t *p)
 	if (p->Ki != 0)
 	{
 		p->ErrorInt += p->Error0;
+		
+		if(p->ErrorInt > p->ErrorIntMax){p->ErrorInt = p->ErrorIntMax;}
+		if(p->ErrorInt < p->ErrorIntMin) {p->ErrorInt = p->ErrorIntMin;}
 	}
 	else
 	{

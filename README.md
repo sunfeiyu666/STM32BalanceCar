@@ -28,7 +28,7 @@
 ### 平衡效果
 
 <p align="center">
-<img src="Docs/Images/balance.gif" width="500">
+<img src="Docs/Images/balance.jpg" width="350">
 </p>
 
 ---
@@ -120,16 +120,14 @@ Application
 - [x] MPU6050驱动
 - [x] 互补滤波姿态解算
 
----
 
-## 开发中
 
-- [ ] 直立PD控制
-- [ ] 速度PID
-- [ ] 转向PID
-- [ ] 蓝牙遥控
-- [ ] PID在线调参
-- [ ] OLED调试菜单
+- [x] 直立PD控制
+- [x] 速度PID
+- [x] 转向PID
+- [x] 蓝牙遥控
+- [x] PID在线调参
+- [x] OLED调试菜单
 
 ---
 
